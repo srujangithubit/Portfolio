@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090d14">
+<title>Prep OS — Placement Command Center</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap');
+:root{color-scheme:dark;--bg:#090d14;--panel:#101722;--panel2:#131e2b;--line:rgba(177,199,223,.11);--text:#edf4fb;--muted:#8495aa;--mint:#7be0c0;--cyan:#7bd0e8;--violet:#b5a4ff;--orange:#ffbd7b}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 75% -10%,rgba(62,115,154,.18),transparent 35%),var(--bg);color:var(--text);font-family:Manrope,system-ui,sans-serif;font-size:14px;min-height:100vh}
+button,input,select{font:inherit}button{cursor:pointer}a{color:inherit;text-decoration:none}.app{display:flex;min-height:100vh}
+.sidebar{position:sticky;top:0;height:100vh;width:246px;flex:0 0 246px;background:rgba(10,15,23,.96);border-right:1px solid var(--line);padding:25px 16px 17px;display:flex;flex-direction:column;z-index:20}
+.brand{display:flex;align-items:center;gap:11px;padding:0 7px 26px}.brand-mark{width:38px;height:38px;border-radius:12px;background:linear-gradient(145deg,#7fe4d0,#64b7df);display:grid;place-items:center;color:#081a20;font-size:20px;font-weight:800;box-shadow:0 8px 28px #60cfc022}.brand-name{font-size:17px;letter-spacing:2px;font-weight:800}.brand-name b{color:var(--mint)}.brand-sub{font:500 8px 'DM Mono',monospace;letter-spacing:1.2px;color:#71859b;margin-top:4px}
+.profile{display:flex;align-items:center;gap:9px;padding:12px;border:1px solid var(--line);border-radius:12px;background:linear-gradient(120deg,#233b4b55,#121e2c55);margin-bottom:29px}.avatar{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#437b8e,#5c548b);display:grid;place-items:center;font-size:11px;font-weight:800}.profile strong{display:block;font-size:11px}.profile small{display:block;font-size:9px;color:var(--muted);margin-top:3px}.online{width:7px;height:7px;border-radius:50%;background:var(--mint);margin-left:auto;box-shadow:0 0 8px var(--mint)}
+.nav-label{font:500 9px 'DM Mono',monospace;color:#71849a;letter-spacing:1.5px;padding:0 11px 9px}.nav{display:grid;gap:4px}.nav button{width:100%;border:0;background:none;color:#91a2b6;text-align:left;padding:11px 12px;border-radius:9px;display:flex;align-items:center;gap:11px;font-size:11px;transition:.18s}.nav button:hover{background:#ffffff09;color:#fff}.nav button.active{background:linear-gradient(90deg,#67d5c31c,#67d5c307);color:#91e4d1;box-shadow:inset 2px 0 var(--mint)}.nav .ico{width:18px;text-align:center;font-size:15px}.nav .count{margin-left:auto;background:#286b65;color:#b2f0dc;border-radius:20px;padding:2px 7px;font-size:9px}
+.sidebar-bottom{margin-top:auto}.goal{padding:13px;border:1px solid var(--line);border-radius:12px;background:linear-gradient(140deg,#203a492f,#151c2b33)}.goal .cup{width:27px;height:27px;border-radius:8px;background:#ffb86d20;color:var(--orange);display:grid;place-items:center;margin-bottom:9px}.goal small{display:block;font:500 8px 'DM Mono',monospace;letter-spacing:1px;color:#8497aa}.goal strong{display:block;font-size:11px;margin:5px 0 12px}.goal-bar,.bar{height:5px;border-radius:10px;background:#ffffff12;overflow:hidden}.goal-bar span,.bar span{height:100%;display:block;background:linear-gradient(90deg,#51b7b9,#85e5c4);border-radius:10px}.goal-foot{font-size:8px;color:#8394a8;margin-top:7px}.saved{font:500 8px 'DM Mono',monospace;letter-spacing:.7px;color:#74889d;margin:16px 4px 0;display:flex;gap:7px;align-items:center}.saved i{height:6px;width:6px;border-radius:50%;background:var(--mint)}
+.main{min-width:0;flex:1}.topbar{height:64px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 34px;background:#0a0f17aa;backdrop-filter:blur(12px)}.crumb{font:500 9px 'DM Mono',monospace;letter-spacing:1.1px;color:#74869b;display:flex;align-items:center;gap:10px}.crumb b{color:#c6d2df}.top-right{display:flex;align-items:center;gap:16px}.date{font-size:10px;color:#91a2b6}.github-mini{border:1px solid var(--line);background:#ffffff06;color:#a8bacb;border-radius:8px;padding:7px 10px;font-size:9px;display:flex;align-items:center;gap:7px}.user-badge{width:29px;height:29px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#437b8e,#65538b);font-size:9px;font-weight:800}
+.page{max-width:1500px;margin:0 auto;padding:32px 34px 26px}.section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin-bottom:19px}.eyebrow{font:500 9px 'DM Mono',monospace;letter-spacing:1.5px;color:#7e93a8}.section-head h2{font-size:27px;letter-spacing:-1px;margin:5px 0}.section-head p{font-size:11px;color:var(--muted);max-width:700px;line-height:1.65;margin:0}.hero{min-height:255px;border:1px solid #8ed9d522;border-radius:17px;background:linear-gradient(115deg,#173947e8,#182537ed 60%,#292644e0);padding:29px 37px;display:flex;align-items:center;justify-content:space-between;overflow:hidden;position:relative}.hero:after{content:"";position:absolute;width:360px;height:360px;border:1px solid #91dfd10c;border-radius:50%;right:8%;top:-56px;box-shadow:0 0 0 35px #91dfd107,0 0 0 70px #91dfd104}.kicker{font:500 9px 'DM Mono',monospace;letter-spacing:1.7px;color:#a1ccce}.dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--mint);box-shadow:0 0 9px var(--mint);margin-right:8px}.hero h1{font-size:clamp(33px,4vw,48px);line-height:1.06;letter-spacing:-1.8px;margin:17px 0 11px}.hero h1 span{background:linear-gradient(90deg,#8be4ce,#87d0e9 70%,#b7a8f5);background-clip:text;color:transparent}.hero p{max-width:500px;color:#a8bdcb;font-size:11px;line-height:1.8;margin:0}.hero-actions{display:flex;gap:9px;margin-top:21px}.hero-orbit{width:215px;height:215px;flex:0 0 215px;position:relative;display:grid;place-items:center;margin-right:38px;z-index:2}.ring{position:absolute;border:1px solid #8ce0d044;border-radius:50%;transform:rotate(-26deg)}.ring.one{width:160px;height:160px}.ring.two{width:207px;height:207px;border-color:#b2a2ff30;transform:rotate(39deg)}.ring:after{content:"";position:absolute;top:12%;left:17%;width:7px;height:7px;background:var(--mint);border-radius:50%;box-shadow:0 0 12px var(--mint)}.ring.two:after{top:63%;left:91%;background:var(--violet);box-shadow:0 0 12px var(--violet)}.orbit-core{width:120px;height:120px;border-radius:50%;background:radial-gradient(circle at 30% 25%,#2b5560,#182d3a 70%);border:1px solid #9ce1d34d;display:flex;align-items:center;justify-content:center;flex-direction:column;color:var(--mint);box-shadow:0 0 40px #6bdac31a}.orbit-core strong{font-size:25px;color:#f3fafb;line-height:1.25}.orbit-core small{font:500 8px 'DM Mono',monospace;color:#97bdbd;letter-spacing:.8px}.orbit-tag{position:absolute;padding:5px 9px;border:1px solid #ffffff1c;border-radius:20px;background:#182b3b;font:500 8px 'DM Mono',monospace;letter-spacing:.6px;color:#c5dfdf}.tag-a{top:22px;right:-6px}.tag-b{bottom:19px;left:-8px;color:#f4c28c}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:9px 13px;border:1px solid transparent;border-radius:8px;font-size:10px;font-weight:800;white-space:nowrap;transition:.2s}.btn-primary{background:linear-gradient(100deg,#79dfc0,#7bd5e7);color:#09201d;box-shadow:0 7px 22px #69d5c31d}.btn-primary:hover{filter:brightness(1.06);transform:translateY(-1px)}.btn-quiet,.btn-secondary{background:#ffffff08;border-color:var(--line);color:#c1d0dc}.btn-done{background:#72dfbd16;border-color:#72dfbd3b;color:#91e5c7}.btn:disabled{opacity:.5;cursor:not-allowed}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:15px 0}.stat{background:linear-gradient(150deg,#121c29,#101722);border:1px solid var(--line);border-radius:12px;padding:15px 16px;min-height:121px;position:relative}.stat-icon{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font-size:15px;margin-bottom:12px}.stat-icon.cyan{color:var(--cyan);background:#72cce51c}.stat-icon.orange{color:var(--orange);background:#ffbd7b1a}.stat-icon.purple{color:var(--violet);background:#b5a4ff1b}.stat-icon.green{color:var(--mint);background:#7be0c01a}.stat-label{position:absolute;left:56px;top:21px;color:#8d9db0;font-size:10px}.stat-value{font-size:24px;font-weight:800;letter-spacing:-.7px}.stat-sub{font-size:9px;color:#76889d;margin-top:3px}
+.cols{display:grid;grid-template-columns:1.12fr .88fr;gap:13px}.cols.lower{margin-top:13px}.panel{background:linear-gradient(145deg,#111a26,#0f1621);border:1px solid var(--line);border-radius:13px;padding:18px 19px;min-width:0}.panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}.panel-head h3{font-size:16px;letter-spacing:-.4px;margin:4px 0 0}.chip{border:1px solid #7be0c025;background:#7be0c012;border-radius:5px;padding:4px 8px;color:#8be4c9;font:500 8px 'DM Mono',monospace}.muted{font-size:10px;color:#8293a7}.focus{display:flex;gap:12px;padding:12px;border:1px solid #7be0c018;background:#6cbcb50d;border-radius:10px}.focus-icon{width:34px;height:34px;flex:0 0 34px;display:grid;place-items:center;border-radius:9px;background:#79dfc01c;color:var(--mint)}.focus span{display:block;font:500 8px 'DM Mono',monospace;letter-spacing:1px;color:#84c5bd}.focus strong{display:block;font-size:11px;margin:3px 0;color:#e4f3ef}.focus p{font-size:9px;color:#8ea7b5;margin:0}.taskline{display:flex;align-items:center;gap:10px;padding:16px 2px 13px}.task-check{height:22px;width:22px;border:1px solid #7be0c055;border-radius:50%;display:grid;place-items:center;color:var(--mint);font-size:12px}.task-text{flex:1}.task-text strong{font-size:10px;display:block}.task-text small{font-size:9px;color:#788ba0;display:block;margin-top:3px}.task-state{font:500 8px 'DM Mono',monospace;color:var(--mint)}.today-foot{border-top:1px solid var(--line);padding-top:12px;display:flex;gap:8px}.icon-btn{width:33px;height:33px;border:1px solid var(--line);border-radius:8px;background:#ffffff05;color:#9aafc0}
+.week-progress{display:flex;align-items:center;justify-content:space-between;padding:4px 2px 16px}.week-progress strong{font-size:34px;display:block;line-height:1}.week-progress small{font-size:10px;color:#8495a8;display:block;margin-top:5px}.circle{width:84px;height:84px;border-radius:50%;display:grid;place-items:center}.circle div{width:66px;height:66px;border-radius:50%;background:#111b28;display:grid;place-items:center;font-weight:800}.week-days{display:flex;justify-content:space-between;gap:6px}.week-day{border:0;background:none;color:#75869b;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:9px}.week-day i{width:24px;height:24px;border:1px solid #ffffff20;border-radius:7px;display:grid;place-items:center;font-style:normal}.week-day.done i{background:#78dfbd1b;border-color:#78dfbd50;color:var(--mint)}.week-note{border-top:1px solid var(--line);padding-top:11px;margin-top:13px;font-size:9px;color:#758aa0}
+.roadmap-mini{display:grid;gap:13px}.roadmap-row{display:flex;align-items:center;gap:10px}.week-number{font:500 9px 'DM Mono',monospace;color:#81dcca;background:#79dfc012;padding:5px;border-radius:5px}.roadmap-info{flex:1;min-width:0}.roadmap-info strong{font-size:10px;display:block}.roadmap-info small{font-size:8px;color:#788ba0}.roadmap-progress{width:76px}.text-btn{border:0;background:none;color:#88dcca;font-size:9px;display:flex;align-items:center;gap:4px}.revision-row{display:flex;align-items:center;gap:10px;border-top:1px solid var(--line);padding:11px 0}.rev-pill{font:500 9px 'DM Mono',monospace;background:#b5a4ff18;color:#c5b8ff;padding:5px 7px;border-radius:6px}.revision-row>div:nth-child(2){flex:1}.revision-row strong{font-size:10px;display:block}.revision-row small{font-size:9px;color:#8193a7}.empty{text-align:center;padding:25px 14px;color:#8395a9;display:flex;align-items:center;flex-direction:column;gap:7px}.empty .empty-icon{height:40px;width:40px;border-radius:12px;background:#7be0c014;color:var(--mint);display:grid;place-items:center}.empty strong{font-size:11px;color:#d7e2eb}.empty p{font-size:9px;line-height:1.6;max-width:340px;margin:0 0 5px}
+.footer{border-top:1px solid var(--line);padding:14px 34px 18px;display:flex;justify-content:space-between;color:#63768c;font:500 8px 'DM Mono',monospace;letter-spacing:.7px}.footer span:last-child{font:400 9px Manrope,sans-serif;letter-spacing:0}
+select,input{color:#d8e4ed}.select{background:#121d2a;border:1px solid var(--line);border-radius:8px;padding:9px 11px;font-size:10px;outline:none;max-width:340px}
+.week-banner{display:flex;align-items:center;justify-content:space-between;padding:18px 21px;border-radius:12px;background:linear-gradient(110deg,#1b3e464d,#292d4a66);border:1px solid #7be0c025;margin-bottom:14px}.week-banner .eyebrow{color:#83d9c7}.week-banner h3{margin:5px 0 0;font-size:16px}.week-banner p{font-size:10px;color:#91a7b7;margin:6px 0 0}.week-total{text-align:right}.week-total strong{display:block;font-size:22px}.week-total small{font-size:9px;color:#8798ac}
+.day-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}.day-card{border:1px solid var(--line);border-radius:11px;background:linear-gradient(145deg,#121c29,#101722);padding:14px;display:flex;flex-direction:column;min-height:240px}.day-card.done{border-color:#7be0c03a;background:linear-gradient(145deg,#193a3544,#101722)}.day-meta{display:flex;justify-content:space-between;gap:8px}.day-meta b{font:500 8px 'DM Mono',monospace;color:#7fdbc7;letter-spacing:1px}.day-meta small{font-size:8px;color:#78899e}.day-icon{width:30px;height:30px;display:grid;place-items:center;background:#79dfc012;color:var(--mint);border-radius:8px;margin:14px 0 9px}.day-card h4{font-size:11px;line-height:1.5;margin:0 0 6px}.day-card p{font-size:9px;color:#8193a7;line-height:1.6;margin:0 0 10px}.day-question{padding:7px 8px;background:#ffffff06;border:1px solid var(--line);border-radius:7px;margin:3px 0}.day-question small{font:500 7px 'DM Mono',monospace;display:block;color:#8193a8;letter-spacing:.8px}.day-question strong{font-size:9px;color:#bed0de}.complete-btn{margin-top:auto;width:100%;display:flex;justify-content:space-between;align-items:center;padding:8px 9px;border:1px solid var(--line);border-radius:7px;background:#ffffff05;color:#9cb0c2;font-size:9px}.complete-btn.done{border-color:#7be0c03b;background:#7be0c010;color:#8be4c7}.week-bottom{margin-top:13px;display:flex;align-items:center;justify-content:space-between;gap:12px}.week-bottom h3{font-size:13px;margin:4px 0}.week-bottom p{font-size:10px;color:#8496a9;margin:0}
+.dsa-summary,.core-summary{display:flex;align-items:center;gap:19px;padding:13px 16px;background:#111b27;border:1px solid var(--line);border-radius:10px;margin-bottom:13px}.dsa-summary>div:not(.overall){display:flex;flex-direction:column;min-width:65px}.dsa-summary strong,.core-summary strong{font-size:19px}.dsa-summary small,.core-summary small{font-size:9px;color:#8193a8}.overall{display:flex;align-items:center;gap:11px;flex:1}.overall small{white-space:nowrap}.overall .bar,.core-summary .bar{flex:1}.overall b,.core-summary>b{font-size:10px;color:#9ce6ce}
+.toolbar{display:flex;justify-content:space-between;gap:9px;margin:13px 0}.search{display:flex;align-items:center;gap:8px;max-width:390px;flex:1;border:1px solid var(--line);background:#111b27;border-radius:8px;padding:0 11px;color:#8194a9}.search input{width:100%;background:none;border:0;outline:0;padding:10px 0;font-size:10px}.search input::placeholder{color:#687c91}
+.problem-list{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#101722}.problem-head,.problem-row{display:grid;grid-template-columns:minmax(180px,1.5fr) minmax(115px,1fr) 65px 130px 90px 35px;gap:9px;align-items:center;padding:10px 13px}.problem-head{font:500 8px 'DM Mono',monospace;letter-spacing:.9px;color:#778aa0;background:#ffffff05}.problem-row{border-top:1px solid var(--line);min-height:55px}.problem-name{display:flex;align-items:center;gap:9px;min-width:0}.problem-no{font:500 9px 'DM Mono',monospace;color:#71859b}.problem-name strong{display:block;font-size:10px}.problem-name small{display:block;font-size:8px;color:#788ba0;margin-top:2px}.topic-text{font-size:9px;color:#8798aa}.diff{font:500 8px 'DM Mono',monospace;padding:4px 6px;border-radius:5px;background:#7be0c015;color:#8be0c3}.diff.medium{background:#78cae519;color:#8bd2ec}.diff.hard{background:#ff9d8319;color:#ffb19d}.status-select{width:100%;background:#151f2c;border:1px solid var(--line);border-radius:6px;padding:6px 5px;font-size:8px;outline:none}.status-select.solved,.status-select.mastered{color:#8ce3c3;border-color:#7be0c03b}.status-select.needs-revision{color:#ffbe7b}.confidence{display:flex;gap:2px}.confidence button{border:0;background:none;padding:0;color:#35475a;font-size:11px}.confidence button.active{color:#f0bd75}.open-link{color:#8298ac;text-align:center}.open-link:hover{color:var(--mint)}
+.core-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.core-card{padding:14px;border:1px solid var(--line);border-radius:10px;background:#111a26}.core-card.done{border-color:#7be0c03b;background:linear-gradient(140deg,#1a393129,#111a26)}.core-top{display:flex;justify-content:space-between;color:#7b8ea4;font:500 8px 'DM Mono',monospace;letter-spacing:.8px}.core-top span:last-child{color:#89dfc3}.core-card h3{font-size:12px;margin:12px 0 4px}.core-card p{font-size:9px;line-height:1.6;color:#8697aa;margin:0 0 12px;min-height:32px}
+.review-stats{margin-top:4px}.review-list{display:grid}.review-item{display:flex;align-items:center;gap:12px;border-top:1px solid var(--line);padding:12px 2px}.review-main{flex:1;min-width:0}.review-main strong{font-size:10px;display:block}.review-main small{font-size:9px;color:#8294a7;display:block;margin-top:3px}.review-item.done{opacity:.62}.review-item.late .rev-pill{background:#ffbd7b18;color:#ffc47f}
+.chart{height:170px;display:flex;align-items:flex-end;justify-content:space-around;gap:14px;padding:12px 12px 0;border-bottom:1px solid var(--line);background:repeating-linear-gradient(to bottom,transparent 0,transparent 39px,#ffffff09 40px)}.chart-col{height:100%;flex:1;display:flex;align-items:center;flex-direction:column;gap:8px}.chart-track{height:100%;width:100%;max-width:34px;background:#ffffff08;border-radius:7px 7px 0 0;display:flex;align-items:flex-end;overflow:hidden}.chart-track span{width:100%;min-height:5px;background:linear-gradient(180deg,#84e2c3,#469ca9);border-radius:7px 7px 0 0}.chart-col small{font:500 8px 'DM Mono',monospace;color:#77899e}.difficulty-row{display:flex;align-items:center;gap:11px;margin:16px 0}.difficulty-row span{width:50px;font-size:10px;color:#aebdca}.difficulty-row .bar{flex:1}.difficulty-row b{width:20px;text-align:right;font-size:10px}
+.settings-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:13px}.security{display:flex;gap:9px;padding:11px;background:#74c3e70e;border:1px solid #74c3e71c;border-radius:8px;color:#8dd4eb;margin-bottom:14px}.security strong{font-size:10px;color:#c5e1eb;display:block}.security p{font-size:9px;line-height:1.55;color:#8fa7b8;margin:3px 0 0}.field{display:block;font-size:9px;color:#92a5b8;font-weight:700;margin:12px 0}.field input{display:block;margin-top:6px;width:100%;padding:10px 11px;background:#0b131e;border:1px solid var(--line);border-radius:7px;outline:none;font-size:10px}.field input:focus{border-color:#7be0c05c}.token-help a{font-size:9px;color:#86e0c5}.token-help small{display:block;font-size:8px;color:#72859b;margin-top:4px}.settings-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}.sync-status{border-top:1px solid var(--line);padding-top:13px;margin-top:14px;display:flex;gap:8px;align-items:flex-start;font-size:9px;color:#a6b6c5}.sync-status i{width:7px;height:7px;border-radius:50%;background:#8292a5;margin-top:4px}.sync-status i.ok{background:var(--mint);box-shadow:0 0 8px var(--mint)}.sync-status small{display:block;color:#71859a;margin-top:3px}.setting-action{width:100%;text-align:left;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 11px;margin:8px 0;border:1px solid var(--line);background:#ffffff05;border-radius:9px;color:#94a9ba}.setting-action b{display:block;font-size:10px;color:#d4e0e9}.setting-action small{display:block;font-size:8px;color:#788da2}.howto{margin-top:13px}.howto h3{font-size:15px;margin:5px 0 10px}.howto ol{padding-left:18px;margin:0;color:#93a6b8;font-size:10px;line-height:1.9}.howto strong{color:#d8e5ed}.howto code{background:#ffffff10;padding:2px 4px;border-radius:4px;color:#9fe5d0}.howto p{color:#e6b784;font-size:9px}
+.toast{position:fixed;right:24px;bottom:22px;z-index:50;background:#17352f;border:1px solid #7be0c044;color:#b8f1dc;border-radius:9px;padding:11px 14px;font-size:10px;box-shadow:0 15px 50px #0007}.mobile-menu,.mobile-close,.scrim{display:none}
+@media(max-width:1080px){.sidebar{width:218px;flex-basis:218px}.page{padding:26px 23px}.hero-orbit{margin-right:12px}.problem-head,.problem-row{grid-template-columns:minmax(160px,1.4fr) minmax(90px,1fr) 58px 120px 75px 28px;gap:6px}}
+@media(max-width:820px){.sidebar{position:fixed;left:-260px;top:0;bottom:0;width:246px;transition:left .22s}.sidebar.open{left:0}.mobile-close{display:block;margin-left:auto;border:0;background:none;color:#aabac8}.mobile-menu{display:block;margin-right:9px;border:0;background:none;color:#cbd8e3}.scrim{display:block;position:fixed;inset:0;background:#0009;border:0;z-index:15}.topbar{padding:0 17px}.page{padding:21px 17px}.hero{padding:24px}.hero-orbit{width:165px;height:165px;flex-basis:165px;margin:0}.ring.one{width:125px;height:125px}.ring.two{width:160px;height:160px}.orbit-core{height:96px;width:96px}.cols,.settings-grid{grid-template-columns:1fr}.day-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.footer{padding:14px 17px}}
+@media(max-width:590px){.topbar{height:57px}.date{display:none}.github-mini span{display:none}.hero{min-height:0;padding:22px 18px}.hero h1{font-size:34px}.hero-orbit{display:none}.hero-actions{flex-wrap:wrap}.stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.stat{padding:12px;min-height:108px}.stat-label{left:50px;top:19px;font-size:9px}.stat-value{font-size:21px}.page{padding:18px 11px}.section-head{align-items:flex-start;flex-direction:column}.section-head h2{font-size:23px}.section-head .select{width:100%;max-width:none}.day-grid,.core-grid{grid-template-columns:1fr}.day-card{min-height:0}.problem-head{display:none}.problem-row{grid-template-columns:1fr auto;gap:8px;padding:11px}.problem-name{grid-column:1}.topic-text{grid-column:1;font-size:8px}.problem-row>span:nth-of-type(1){grid-column:2;grid-row:1}.status-select{grid-column:1;grid-row:3;width:145px}.confidence{grid-column:2;grid-row:3;justify-content:flex-end}.open-link{grid-column:2;grid-row:2;justify-self:end}.dsa-summary{gap:9px;flex-wrap:wrap}.overall{min-width:100%;order:2}.toolbar{flex-direction:column}.search{max-width:none}.week-bottom{align-items:flex-start;flex-direction:column}.review-item{flex-wrap:wrap}.review-main{min-width:calc(100% - 60px)}.review-item .btn{margin-left:45px}.footer{flex-direction:column}.top-right{gap:8px}.crumb{font-size:8px}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar" id="sidebar">
+  <div class="brand"><div class="brand-mark">⌘</div><div><div class="brand-name">PREP<b>OS</b></div><div class="brand-sub">PLACEMENT COMMAND CENTER</div></div><button class="mobile-close" id="closeNav">✕</button></div>
+  <div class="profile"><div class="avatar">SJ</div><div><strong>My preparation</strong><small>Beginner → Interview ready</small></div><span class="online"></span></div>
+  <div class="nav-label">WORKSPACE</div>
+  <nav class="nav" id="nav">
+    <button class="active" data-tab="overview"><span class="ico">◫</span>Overview</button>
+    <button data-tab="daily"><span class="ico">▦</span>Daily plan</button>
+    <button data-tab="dsa"><span class="ico">⌘</span>DSA tracker</button>
+    <button data-tab="core"><span class="ico">▤</span>Core CS</button>
+    <button data-tab="revision"><span class="ico">↻</span>Revision <span class="count" id="revisionBadge" hidden>0</span></button>
+    <button data-tab="analytics"><span class="ico">▥</span>Analytics</button>
+    <button data-tab="settings"><span class="ico">⚙</span>Settings</button>
+  </nav>
+  <div class="sidebar-bottom"><div class="goal"><div class="cup">♜</div><small>YOUR 6-MONTH GOAL</small><strong>Become interview ready.</strong><div class="goal-bar"><span id="goalBar" style="width:0%"></span></div><div class="goal-foot" id="goalText">0 / 83 DSA problems</div></div><div class="saved"><i></i> LOCAL PROGRESS AUTOSAVED</div></div>
+</aside>
+<button class="scrim" id="scrim" hidden></button>
+<main class="main">
+<header class="topbar"><div class="crumb"><button class="mobile-menu" id="openNav">☰</button> PREP OS <span>›</span> <b id="crumbTitle">OVERVIEW</b></div><div class="top-right"><span class="date" id="topDate"></span><button class="github-mini" data-nav="settings">⌘ <span>GitHub sync</span></button><div class="user-badge">SJ</div></div></header>
+<div id="view"></div>
+<footer class="footer"><span>PREP OS · PERSONAL LEARNING SYSTEM</span><span>Built for consistent progress, not perfection.</span></footer>
+</main>
+</div>
+<div class="toast" id="toast" hidden></div>
+<script>
+(function(){
+"use strict";
+const START=new Date(2026,11,28);
+const STORE="prep-os-progress-v1";
+const $=s=>document.querySelector(s);
+const $$=s=>Array.from(document.querySelectorAll(s));
+const dayNames=["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"];
+const weeks=[
+["C++ zero-to-basics I","Program structure, input/output, variables, data types and operators","C++ foundations"],
+["C++ zero-to-basics II + logic","Conditions, loops, functions, arrays, strings and debugging","C++ control flow"],
+["Arrays I","Indexing, traversal, sum, min/max, counting and dry-runs","Complexity + STL basics"],
+["Arrays II","In-place updates, swapping, duplicate handling and subarrays","Pointers + memory basics"],
+["Strings I","Character traversal, ASCII, case conversion and frequency counting","OOP foundations"],
+["Complexity + searching","Big-O, linear search, binary search and sorting overview","Searching + sorting"],
+["Hash maps and sets","Frequency maps, key-value lookup and set membership","C++ STL + hashing"],
+["Two pointers","Left/right pointers, sorted arrays and in-place updates","DBMS foundations"],
+["Sliding window","Fixed and variable windows; expand and shrink logic","DBMS normalization"],
+["Prefix sums + matrices","Running totals, range sums, prefix/suffix and matrix traversal","SQL foundations"],
+["Recursion foundations","Base case, recursive case, call stack and tracing","Recursion + OOP review"],
+["Linked lists","Nodes, head, next pointer, traversal and pointer updates","Pointers + linked data structures"],
+["Stacks and queues","LIFO, FIFO, push/pop, enqueue/dequeue","OS foundations"],
+["Binary trees I","Root, leaf, recursion and DFS traversals","OS scheduling"],
+["Trees II + BST","BFS, height, diameter and BST ordering","OS concurrency"],
+["Heaps + priority queues","Min/max heap, top-k pattern and selection","OS memory management"],
+["Graphs I","Vertices, edges, adjacency list, DFS and visited set","Computer networks I"],
+["Graphs II","BFS, connected components, cycles and topological sort","Computer networks II"],
+["Backtracking","Choose, explore, unchoose; subsets and permutations","Computer networks III"],
+["Greedy + intervals","Local choices, sorting intervals and reachability","DBMS advanced"],
+["Dynamic programming I","Overlapping subproblems, memoization and 1D states","C++ + software engineering"],
+["Dynamic programming II","2D states, grids, strings and transitions","System design basics"],
+["Bits + trie","AND/OR/XOR, shifts, bit count and prefix trees","LLD basics"],
+["Revision sprint I","Arrays, strings, hashing, two pointers, windows and prefix sums","Core CS revision I"],
+["Revision sprint II","Recursion, lists, stacks, trees, heaps and graphs","Core CS revision II"],
+["Revision sprint III + mocks","Backtracking, greedy, DP, bit/trie and interview simulations","Interview wrap-up"]
+];
+const rawProblems=[
+[1,3,"Arrays / prefix sum","Running Sum of 1d Array","Easy","running-sum-of-1d-array"],
+[2,3,"Arrays / nested loops","Richest Customer Wealth","Easy","richest-customer-wealth"],
+[3,3,"Arrays / digits","Find Numbers with Even Number of Digits","Easy","find-numbers-with-even-number-of-digits"],
+[4,4,"Arrays / sets","Contains Duplicate","Easy","contains-duplicate"],
+[5,4,"Arrays / in-place","Move Zeroes","Easy","move-zeroes"],
+[6,4,"Arrays / running minimum","Best Time to Buy and Sell Stock","Easy","best-time-to-buy-and-sell-stock"],
+[7,4,"Kadane / subarray","Maximum Subarray","Medium","maximum-subarray"],
+[8,5,"Strings","To Lower Case","Easy","to-lower-case"],
+[9,5,"Strings","Length of Last Word","Easy","length-of-last-word"],
+[10,5,"Strings / frequency","Valid Anagram","Easy","valid-anagram"],
+[11,5,"Strings / in-place","Reverse String","Easy","reverse-string"],
+[12,6,"Searching","Binary Search","Easy","binary-search"],
+[13,6,"Binary search","Search Insert Position","Easy","search-insert-position"],
+[14,6,"Binary search","First Bad Version","Easy","first-bad-version"],
+[15,6,"Binary search / numeric","Sqrt(x)","Easy","sqrtx"],
+[16,7,"Hash map","Two Sum","Easy","two-sum"],
+[17,7,"Frequency counting","Ransom Note","Easy","ransom-note"],
+[18,7,"Hash map / frequency","First Unique Character in a String","Easy","first-unique-character-in-a-string"],
+[19,7,"Hash map / window","Contains Duplicate II","Easy","contains-duplicate-ii"],
+[20,8,"Two pointers","Valid Palindrome","Easy","valid-palindrome"],
+[21,8,"Two pointers","Merge Sorted Array","Easy","merge-sorted-array"],
+[22,8,"Two pointers","Remove Duplicates from Sorted Array","Easy","remove-duplicates-from-sorted-array"],
+[23,8,"Two pointers","Two Sum II - Input Array Is Sorted","Medium","two-sum-ii-input-array-is-sorted"],
+[24,9,"Sliding window","Maximum Average Subarray I","Easy","maximum-average-subarray-i"],
+[25,9,"Sliding window","Longest Substring Without Repeating Characters","Medium","longest-substring-without-repeating-characters"],
+[26,9,"Sliding window","Minimum Size Subarray Sum","Medium","minimum-size-subarray-sum"],
+[27,9,"Sliding window / frequency","Permutation in String","Medium","permutation-in-string"],
+[28,10,"Prefix sum","Find Pivot Index","Easy","find-pivot-index"],
+[29,10,"Prefix sum","Range Sum Query - Immutable","Easy","range-sum-query-immutable"],
+[30,10,"Matrix","Matrix Diagonal Sum","Easy","matrix-diagonal-sum"],
+[31,10,"Prefix / suffix","Product of Array Except Self","Medium","product-of-array-except-self"],
+[32,11,"Recursion / iteration","Fibonacci Number","Easy","fibonacci-number"],
+[33,11,"Recursion / arrays","Pascal's Triangle","Easy","pascals-triangle"],
+[34,11,"DP introduction","Climbing Stairs","Easy","climbing-stairs"],
+[35,11,"Recursion / divide and conquer","Pow(x, n)","Medium","powx-n"],
+[36,12,"Linked list","Middle of the Linked List","Easy","middle-of-the-linked-list"],
+[37,12,"Linked list / fast-slow pointers","Linked List Cycle","Easy","linked-list-cycle"],
+[38,12,"Linked list / pointers","Reverse Linked List","Easy","reverse-linked-list"],
+[39,12,"Linked list","Merge Two Sorted Lists","Easy","merge-two-sorted-lists"],
+[40,13,"Stack","Valid Parentheses","Easy","valid-parentheses"],
+[41,13,"Stack","Baseball Game","Easy","baseball-game"],
+[42,13,"Stack / queue","Implement Queue using Stacks","Easy","implement-queue-using-stacks"],
+[43,13,"Stack / design","Min Stack","Medium","min-stack"],
+[44,14,"Trees / DFS","Maximum Depth of Binary Tree","Easy","maximum-depth-of-binary-tree"],
+[45,14,"Trees / recursion","Same Tree","Easy","same-tree"],
+[46,14,"Trees / DFS","Invert Binary Tree","Easy","invert-binary-tree"],
+[47,14,"Trees / DFS","Path Sum","Easy","path-sum"],
+[48,15,"Tree traversal","Binary Tree Inorder Traversal","Easy","binary-tree-inorder-traversal"],
+[49,15,"Tree BFS","Binary Tree Level Order Traversal","Medium","binary-tree-level-order-traversal"],
+[50,15,"Trees / recursion","Symmetric Tree","Easy","symmetric-tree"],
+[51,15,"Trees / DFS","Diameter of Binary Tree","Easy","diameter-of-binary-tree"],
+[52,16,"BST","Search in a Binary Search Tree","Easy","search-in-a-binary-search-tree"],
+[53,16,"BST","Validate Binary Search Tree","Medium","validate-binary-search-tree"],
+[54,16,"BST / inorder","Kth Smallest Element in a BST","Medium","kth-smallest-element-in-a-bst"],
+[55,16,"Heap / priority queue","Kth Largest Element in an Array","Medium","kth-largest-element-in-an-array"],
+[56,17,"Graphs / DFS","Flood Fill","Easy","flood-fill"],
+[57,17,"Graphs / grid DFS-BFS","Number of Islands","Medium","number-of-islands"],
+[58,17,"Graphs / grid DFS","Max Area of Island","Medium","max-area-of-island"],
+[59,17,"Graphs / DFS","Number of Provinces","Medium","number-of-provinces"],
+[60,18,"Graphs / multi-source BFS","Rotting Oranges","Medium","rotting-oranges"],
+[61,18,"Graphs / BFS-DFS","Clone Graph","Medium","clone-graph"],
+[62,18,"Graphs / topological sort","Course Schedule","Medium","course-schedule"],
+[63,18,"Graphs / topological sort","Course Schedule II","Medium","course-schedule-ii"],
+[64,19,"Backtracking","Subsets","Medium","subsets"],
+[65,19,"Backtracking","Permutations","Medium","permutations"],
+[66,19,"Backtracking","Combination Sum","Medium","combination-sum"],
+[67,19,"Backtracking","Letter Combinations of a Phone Number","Medium","letter-combinations-of-a-phone-number"],
+[68,20,"Greedy","Best Time to Buy and Sell Stock II","Medium","best-time-to-buy-and-sell-stock-ii"],
+[69,20,"Greedy","Jump Game","Medium","jump-game"],
+[70,20,"Intervals","Merge Intervals","Medium","merge-intervals"],
+[71,20,"Intervals","Insert Interval","Medium","insert-interval"],
+[72,21,"1D DP","Min Cost Climbing Stairs","Easy","min-cost-climbing-stairs"],
+[73,21,"1D DP","House Robber","Medium","house-robber"],
+[74,21,"1D DP","Coin Change","Medium","coin-change"],
+[75,21,"1D DP","Longest Increasing Subsequence","Medium","longest-increasing-subsequence"],
+[76,22,"2D DP","Unique Paths","Medium","unique-paths"],
+[77,22,"2D DP","Minimum Path Sum","Medium","minimum-path-sum"],
+[78,22,"2D DP","Longest Common Subsequence","Medium","longest-common-subsequence"],
+[79,22,"2D DP / stretch","Edit Distance","Hard","edit-distance"],
+[80,23,"Bit manipulation","Single Number","Easy","single-number"],
+[81,23,"Bit manipulation","Number of 1 Bits","Easy","number-of-1-bits"],
+[82,23,"Trie","Implement Trie (Prefix Tree)","Medium","implement-trie-prefix-tree"],
+[83,23,"Heap / hashing","Top K Frequent Elements","Medium","top-k-frequent-elements"]
+];
+const problems=rawProblems.map(p=>({id:p[0],week:p[1],topic:p[2],title:p[3],difficulty:p[4],slug:p[5]}));
+const core=[
+["C++","Compiler, main(), cin/cout, variables, data types and operators"],
+["C++","Conditions, loops, functions, arrays, strings and debugging"],
+["Complexity + STL","Big-O intuition, vector, string, loops and sorting"],
+["Pointers","Addresses, pointers, references, nullptr and stack vs heap"],
+["OOP","Classes, objects, encapsulation, abstraction and constructors"],
+["Algorithms","Linear vs binary search; basic sorting and complexity"],
+["STL + hashing","map, unordered_map, set and lookup trade-offs"],
+["DBMS","Database basics, tables, keys, ER model and relationships"],
+["DBMS","Functional dependencies, 1NF, 2NF, 3NF and anomalies"],
+["SQL","SELECT, WHERE, GROUP BY, HAVING, JOIN and aggregates"],
+["OOP + recursion","Call stack, recursion, inheritance and polymorphism"],
+["Pointers + lists","Dynamic memory, nodes, linked lists and memory leaks"],
+["Operating systems","Process, thread, process states, PCB and system calls"],
+["OS scheduling","FCFS, SJF, Round Robin and scheduling metrics"],
+["OS concurrency","Race conditions, mutex, semaphore and deadlocks"],
+["OS memory","Paging, virtual memory, page fault, TLB and replacement"],
+["Networking","OSI/TCP-IP, encapsulation, IP, MAC, ARP and routers"],
+["Networking","TCP vs UDP, handshake, reliability and congestion"],
+["Networking","DNS, HTTP, HTTPS, TLS, REST and cookies"],
+["DBMS advanced","ACID, transactions, isolation levels and indexes"],
+["C++ engineering","RAII, smart pointers, const, testing and Git"],
+["System design","Client/server, APIs, cache, queue and replication"],
+["LLD","SOLID, composition, class responsibility and design patterns"],
+["Revision","C++, OOP, DBMS and SQL rapid recall"],
+["Revision","OS and computer networks oral revision"],
+["Interview","Projects, STAR stories, LLD and HR preparation"]
+];
+let state={completedDays:[],problems:{},coreDone:[],revisionDone:[],studyMinutes:{},journal:{}};
+let activeTab="overview",selectedWeek=1,filter="All",search="",owner="srujangithubit",repo="dsa-prep-progress",token="",syncStatus="Not connected",lastSync="";
+function today(){return new Date();}
+function dateKey(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
+function fmt(d){return d.toLocaleDateString("en-IN",{day:"2-digit",month:"short",year:"numeric"});}
+function addDays(d,n){let x=new Date(d);x.setDate(x.getDate()+n);return x;}
+function weekOf(d){return Math.max(1,Math.min(26,Math.floor((d-START)/604800000)+1));}
+function weekDay(d){return (d.getDay()+6)%7;}
+function weekDate(w,i){return addDays(START,(w-1)*7+i);}
+function percent(a,b){return b?Math.round(a/b*100):0;}
+function safe(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function readState(){try{let v=JSON.parse(localStorage.getItem(STORE)||"null");if(v)state=Object.assign(state,v);}catch(e){}}
+function saveState(){localStorage.setItem(STORE,JSON.stringify(state));}
+function notify(msg){let t=$("#toast");t.textContent="✓  "+msg;t.hidden=false;clearTimeout(notify.timer);notify.timer=setTimeout(()=>t.hidden=true,2600);}
+function solved(){return problems.filter(p=>["Solved","Mastered"].includes((state.problems[p.id]||{}).status)).length;}
+function mastered(){return problems.filter(p=>(state.problems[p.id]||{}).status==="Mastered").length;}
+function dueReviews(){let out=[];problems.forEach(p=>{let r=state.problems[p.id];if(!r||!r.solvedAt)return;[1,7,21].forEach(n=>{let due=addDays(new Date(r.solvedAt+"T12:00:00"),n),k=p.id+"-"+n;if(!state.revisionDone.includes(k))out.push({key:k,p:p,n:n,due:due,late:due<today()});});});return out.sort((a,b)=>a.due-b.due);}
+function streak(){let n=0,d=today();if(!state.completedDays.includes(dateKey(d)))d=addDays(d,-1);while(state.completedDays.includes(dateKey(d))&&n<365){n++;d=addDays(d,-1);}return n;}
+function setTab(t){activeTab=t;$("#crumbTitle").textContent=t.toUpperCase();render();$$(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.tab===t));}
+function toggleDay(k){state.completedDays=state.completedDays.includes(k)?state.completedDays.filter(x=>x!==k):state.completedDays.concat(k);saveState();render();}
+function updateProblem(id,patch){let old=state.problems[id]||{status:"Not Started",confidence:0};let next=Object.assign({},old,patch);if(patch.status==="Solved"||patch.status==="Mastered")next.solvedAt=old.solvedAt||dateKey(today());state.problems[id]=next;saveState();render();}
+function toggleCore(id){state.coreDone=state.coreDone.includes(id)?state.coreDone.filter(x=>x!==id):state.coreDone.concat(id);saveState();render();}
+function completeReview(k){state.revisionDone=state.revisionDone.includes(k)?state.revisionDone.filter(x=>x!==k):state.revisionDone.concat(k);saveState();render();}
+function stat(label,value,sub,icon,color){return '<div class="stat"><div class="stat-icon '+color+'">'+icon+'</div><div class="stat-label">'+label+'</div><div class="stat-value">'+value+'</div><div class="stat-sub">'+sub+'</div></div>';}
+function bar(p,color){return '<div class="bar"><span class="'+(color||"")+'" style="width:'+Math.min(100,p)+'%"></span></div>';}
+function section(eyebrow,title,desc,right){return '<div class="section-head"><div><div class="eyebrow">'+eyebrow+'</div><h2>'+title+'</h2><p>'+desc+'</p></div>'+(right||"")+'</div>';}
+function renderOverview(){
+let d=today(),w=weekOf(d),di=weekDay(d),current=weeks[w-1],done=state.completedDays.includes(dateKey(d)),weekDone=dayNames.filter((x,i)=>state.completedDays.includes(dateKey(weekDate(w,i)))).length,st=streak(),s=solved(),reviews=dueReviews();
+let task=w<=2?["Set up compiler and run your first program.","Practice variables, input/output and arithmetic.","Write small programs and trace them by hand.","Practice if/else and comparison operators.","Review syntax and fix small errors.","Write three programs from scratch.","Weekly recall and rest."][di]:w>=24?["Revisit two weak topics from your mistake log.","Re-solve an Easy question without notes.","Trace a previous solution and explain complexity.","Attempt a mixed question under a timer.","Review Core CS flashcards.","Complete a timed practice set.","Spaced revision and reset."][di]:["Learn the concept; draw and trace examples before coding.","Guided practice: attempt the assigned problem and write brute force first.","Dry-run by hand, debug, and explain why the code works.","Independent attempt; test normal and edge cases.","Re-solve an earlier problem; update the mistake log.","Weekly practice set and short timed assessment.","Spaced revision only; plan next week and recover."][di];
+let dayDots=dayNames.map((x,i)=>{let done=state.completedDays.includes(dateKey(weekDate(w,i)));return '<button class="week-day" data-day="'+dateKey(weekDate(w,i))+'"><span>'+x.slice(0,1)+'</span><i>'+(done?"✓":"")+'</i></button>';}).join("");
+let roadmap=[1,2,3,4,5,6].map(n=>{let qs=problems.filter(p=>p.week===n),count=qs.filter(p=>["Solved","Mastered"].includes((state.problems[p.id]||{}).status)).length;return '<div class="roadmap-row"><span class="week-number">W'+String(n).padStart(2,"0")+'</span><div class="roadmap-info"><strong>'+weeks[n-1][0]+'</strong><small>'+(n<=2?"Foundation week":count+" / "+qs.length+" questions solved")+'</small></div><div class="roadmap-progress">'+bar(percent(count,qs.length||1))+'</div></div>';}).join("");
+let rev=reviews.length?reviews.slice(0,3).map(r=>'<div class="revision-row"><span class="rev-pill">D+'+r.n+'</span><div><strong>'+safe(r.p.title)+'</strong><small>'+(r.late?"Overdue":"Due "+fmt(r.due))+'</small></div><button class="icon-btn" data-review="'+r.key+'">✓</button></div>').join(""):'<div class="empty"><div class="empty-icon">↻</div><strong>Your revision queue is clear</strong><p>Mark a problem as solved and D+1, D+7 and D+21 reviews will appear here.</p></div>';
+return '<div class="page"><section class="hero"><div><div class="kicker"><i class="dot"></i>YOUR PLACEMENT PREPARATION OS</div><h1>Small steps.<br><span>Serious momentum.</span></h1><p>A clear system for building interview skills from the ground up. Learn the pattern, practise with intent, and keep showing up.</p><div class="hero-actions"><button class="btn btn-primary" data-nav="daily">Continue today’s plan →</button><button class="btn btn-quiet" data-nav="dsa">Open DSA tracker ⌘</button></div></div><div class="hero-orbit"><div class="ring one"></div><div class="ring two"></div><div class="orbit-core"><span>◎</span><strong>'+percent(s,83)+'%</strong><small>DSA PROGRESS</small></div><span class="orbit-tag tag-a">✦ CONSISTENCY</span><span class="orbit-tag tag-b">🔥 '+st+' DAY STREAK</span></div></section>'+
+'<div class="stats">'+stat("Problems solved",s+"/83",mastered()+" mastered","⌘","cyan")+stat("Study streak",st+" days","Keep your rhythm alive","🔥","orange")+stat("Core CS topics",state.coreDone.length+"/26","Marked comfortable","▤","purple")+stat("Study time logged",Math.floor(Object.values(state.studyMinutes).reduce((a,b)=>a+b,0)/60)+"h "+(Object.values(state.studyMinutes).reduce((a,b)=>a+b,0)%60)+"m","Across tracked sessions","◷","green")+'</div>'+
+'<div class="cols"><section class="panel"><div class="panel-head"><div><div class="eyebrow">TODAY · '+fmt(d).toUpperCase()+'</div><h3>Your next focused session</h3></div><span class="chip">WEEK '+w+'</span></div><div class="focus"><div class="focus-icon">◎</div><div><span>THIS WEEK’S FOCUS</span><strong>'+current[0]+'</strong><p>'+current[1]+'</p></div></div><div class="taskline"><div class="task-check">✓</div><div class="task-text"><strong>'+task+'</strong><small>Recommended session · 60–90 minutes</small></div><span class="task-state">'+(done?"COMPLETED":"UP NEXT")+'</span></div><div class="today-foot"><button class="btn '+(done?"btn-done":"btn-primary")+'" data-day="'+dateKey(d)+'">'+(done?"✓ Completed today":"Mark today’s plan done →")+'</button><button class="icon-btn" data-log="60" title="Log 60 minutes">◷</button></div></section>'+
+'<section class="panel"><div class="panel-head"><div><div class="eyebrow">WEEKLY PULSE</div><h3>Progress this week</h3></div><span class="muted">'+weekDone+'/7 days</span></div><div class="week-progress"><div><strong>'+percent(weekDone,7)+'%</strong><small>of your weekly plan complete</small></div><div class="circle" style="background:conic-gradient(#70e0bd '+percent(weekDone,7)+'%,#ffffff12 0)"><div>'+percent(weekDone,7)+'%</div></div></div><div class="week-days">'+dayDots+'</div><div class="week-note">Tap any day to update your weekly completion.</div></section></div>'+
+'<div class="cols lower"><section class="panel"><div class="panel-head"><div><div class="eyebrow">YOUR ROADMAP</div><h3>26-week learning path</h3></div><button class="text-btn" data-nav="daily">View all ›</button></div><div class="roadmap-mini">'+roadmap+'</div></section><section class="panel"><div class="panel-head"><div><div class="eyebrow">SPACED REPETITION</div><h3>Revision queue</h3></div><button class="text-btn" data-nav="revision">Open queue ›</button></div>'+rev+'</section></div></div>';
+}
+function renderDaily(){
+let w=selectedWeek,qs=problems.filter(p=>p.week===w),tasks=[];
+for(let i=0;i<7;i++){
+let d=weekDate(w,i),k=dateKey(d),done=state.completedDays.includes(k);
+let task=w===1?["Set up compiler and run Hello World.","Variables, data types and input/output.","Write programs: sum, area/perimeter and conversion.","if/else, even/odd and largest of three.","Revise syntax; debug three intentional errors.","Write three small programs from scratch.","Recall the week’s concepts and rest."][i]:w===2?["for/while loops; count, sum, min/max.","Functions: parameters, return values and prime checker.","Arrays: input, traversal, sum, min/max.","Strings: length, character loop and vowel count.","Revise loops, functions and arrays.","Solve five custom C++ exercises.","Complete the beginner foundation checkpoint."][i]:w>=24?["Review weak topics and re-solve a question.","Re-solve an Easy question without notes.","Trace a solution and explain complexity.","Attempt a mixed question with a timer.","Review the mistake log and Core CS flashcards.","Complete a timed weekly practice set.","Spaced revision, reflect and reset."][i]:["Learn the pattern; trace a worked example.","Attempt the first assigned problem and write brute force.","Dry-run the algorithm using a variable/state table.","Attempt the next question independently.","Re-solve an earlier problem and explain complexity.","Finish the week’s practice set and take a short timed test.","Review D+1/D+7/D+21 items and plan next week."][i];
+let qblock="";if(i===1&&qs[0])qblock='<div class="day-question"><small>PROBLEM TO TRY</small><strong>'+safe(qs[0].title)+'</strong></div>';if(i===3&&qs[1])qblock='<div class="day-question"><small>PROBLEM TO TRY</small><strong>'+safe(qs[1].title)+'</strong></div>';if(i===5&&qs.length>2)qblock=qs.slice(2).map(q=>'<div class="day-question"><small>'+q.difficulty.toUpperCase()+'</small><strong>'+safe(q.title)+'</strong></div>').join("");
+tasks.push('<div class="day-card '+(done?"done":"")+'"><div class="day-meta"><b>'+dayNames[i].toUpperCase()+'</b><small>'+fmt(d)+'</small></div><div class="day-icon">'+(i===6?"↻":"⌘")+'</div><h4>'+task+'</h4><p>'+["Learn the concept; draw and trace examples before coding.","Solve a guided problem and write the brute-force approach first.","Dry-run by hand, debug, and explain why the code works.","Attempt independently; test normal and edge cases.","Re-solve an earlier problem and update the mistake log.","Complete weekly practice and a short timed assessment.","Spaced revision only; plan the next week and recover."][i]+'</p>'+qblock+'<button class="complete-btn '+(done?"done":"")+'" data-day="'+k+'">'+(done?"✓ Completed":"Mark complete →")+'</button></div>');
+}
+return '<div class="page">'+section("YOUR ROUTINE","Daily plan","A practical week-by-week learning path. Tick off each day as you complete the work.",'<select class="select" id="weekSelect">'+weeks.map((x,i)=>'<option value="'+(i+1)+'" '+(w===i+1?"selected":"")+'>Week '+(i+1)+' · '+x[0]+'</option>').join("")+'</select>')+
+'<div class="week-banner"><div><div class="eyebrow">WEEK '+String(w).padStart(2,"0")+' / 26</div><h3>'+weeks[w-1][0]+'</h3><p>'+weeks[w-1][1]+'</p></div><div class="week-total"><strong>'+dayNames.filter((x,i)=>state.completedDays.includes(dateKey(weekDate(w,i)))).length+'/7</strong><small>days complete</small></div></div><div class="day-grid">'+tasks.join("")+'</div><div class="panel week-bottom"><div><div class="eyebrow">CORE CS THIS WEEK</div><h3>'+core[w-1][0]+'</h3><p>'+core[w-1][1]+'</p></div><button class="btn btn-secondary" data-nav="core">Open Core CS checklist →</button></div></div>';
+}
+function renderDsa(){
+let s=solved(),rows=problems.filter(p=>(filter==="All"||filter===(state.problems[p.id]||{}).status||filter===p.difficulty)&&(!search||(p.title+" "+p.topic).toLowerCase().includes(search.toLowerCase()))).map(p=>{
+let r=state.problems[p.id]||{status:"Not Started",confidence:0};
+return '<div class="problem-row"><div class="problem-name"><span class="problem-no">'+String(p.id).padStart(2,"0")+'</span><div><strong>'+safe(p.title)+'</strong><small>Week '+p.week+'</small></div></div><span class="topic-text">'+safe(p.topic)+'</span><span><i class="diff '+p.difficulty.toLowerCase()+'">'+p.difficulty+'</i></span><select class="status-select '+r.status.toLowerCase().replaceAll(" ","-")+'" data-status="'+p.id+'"><option '+(r.status==="Not Started"?"selected":"")+'>Not Started</option><option '+(r.status==="Attempted"?"selected":"")+'>Attempted</option><option '+(r.status==="Solved"?"selected":"")+'>Solved</option><option '+(r.status==="Needs Revision"?"selected":"")+'>Needs Revision</option><option '+(r.status==="Mastered"?"selected":"")+'>Mastered</option></select><div class="confidence">'+[1,2,3,4,5].map(n=>'<button class="'+(n<=r.confidence?"active":"")+'" data-confidence="'+p.id+'" data-value="'+n+'">●</button>').join("")+'</div><a class="open-link" href="https://leetcode.com/problems/'+p.slug+'/" target="_blank" rel="noreferrer">↗</a></div>';
+}).join("");
+return '<div class="page">'+section("PROBLEM BANK","DSA tracker","83 carefully staged problems, starting with Easy questions. Update the status and confidence as your skills grow.")+
+'<div class="dsa-summary"><div><strong>'+s+'</strong><small>solved</small></div><div><strong>'+problems.filter(p=>(state.problems[p.id]||{}).status==="Attempted").length+'</strong><small>attempted</small></div><div><strong>'+problems.filter(p=>(state.problems[p.id]||{}).status==="Needs Revision").length+'</strong><small>need revision</small></div><div class="overall"><small>Overall completion</small>'+bar(percent(s,83))+'<b>'+percent(s,83)+'%</b></div></div>'+
+'<div class="toolbar"><div class="search">⌕ <input id="problemSearch" value="'+safe(search)+'" placeholder="Search problem or pattern…"></div><select class="select" id="filterSelect">'+["All","Not Started","Attempted","Solved","Needs Revision","Mastered","Easy","Medium","Hard"].map(x=>'<option '+(filter===x?"selected":"")+'>'+x+'</option>').join("")+'</select></div>'+
+'<div class="problem-list"><div class="problem-head"><span>PROBLEM</span><span>TOPIC</span><span>LEVEL</span><span>STATUS</span><span>CONFIDENCE</span><span>OPEN</span></div>'+rows+'</div></div>';
+}
+function renderCore(){
+let done=state.coreDone.length;
+return '<div class="page">'+section("FUNDAMENTALS","Core CS checklist","Build strong foundations in C++, OOP, DBMS, SQL, operating systems, networking and basic design. Mark a topic comfortable only when you can explain it without notes.")+
+'<div class="core-summary"><div><strong>'+done+'/26</strong><small>topics comfortable</small></div>'+bar(percent(done,26))+'<b>'+percent(done,26)+'%</b></div><div class="core-grid">'+core.map((c,i)=>'<div class="core-card '+(state.coreDone.includes(i+1)?"done":"")+'"><div class="core-top"><span>WEEK '+String(i+1).padStart(2,"0")+'</span><span>'+(state.coreDone.includes(i+1)?"✓ COMFORTABLE":"IN PROGRESS")+'</span></div><h3>'+c[0]+'</h3><p>'+c[1]+'</p><button class="complete-btn '+(state.coreDone.includes(i+1)?"done":"")+'" data-core="'+(i+1)+'">'+(state.coreDone.includes(i+1)?"Marked comfortable":"Mark comfortable")+' ✓</button></div>').join("")+'</div></div>';
+}
+function renderRevision(){
+let all=dueReviews(),done=state.revisionDone.length;
+let rows=all.length?all.map(r=>'<div class="review-item '+(r.late?"late":"")+'"><span class="rev-pill">D+'+r.n+'</span><div class="review-main"><strong>'+safe(r.p.title)+'</strong><small>'+(r.late?"Overdue · ":"Due · ")+fmt(r.due)+' · '+safe(r.p.topic)+'</small></div><i class="diff '+r.p.difficulty.toLowerCase()+'">'+r.p.difficulty+'</i><button class="btn btn-secondary" data-review="'+r.key+'">Mark reviewed ✓</button><a class="open-link" href="https://leetcode.com/problems/'+r.p.slug+'/" target="_blank">↗</a></div>').join(""):'<div class="empty"><div class="empty-icon">↻</div><strong>No revisions scheduled yet</strong><p>Mark a LeetCode problem as Solved or Mastered. Its D+1, D+7 and D+21 revisions will be generated here automatically.</p><button class="btn btn-primary" data-nav="dsa">Go to DSA tracker →</button></div>';
+return '<div class="page">'+section("SPACED REPETITION","Revision centre","Each solved question is scheduled for D+1, D+7 and D+21. Re-solving from a blank editor is the real test of retention.")+
+'<div class="stats review-stats">'+stat("Reviews due",all.length,"Ready to revisit","◷","orange")+stat("Reviews completed",done,"Recall sessions finished","✓","green")+stat("Scheduled reviews",all.length+done,"Across solved problems","↻","purple")+stat("Questions solved",solved(),"Generating your queue","⌘","cyan")+'</div><section class="panel"><div class="panel-head"><div><div class="eyebrow">YOUR REVIEW QUEUE</div><h3>Upcoming and due reviews</h3></div><span class="chip">'+all.length+' remaining</span></div><div class="review-list">'+rows+'</div></section></div>';
+}
+function renderAnalytics(){
+let w=weekOf(today()),week=dayNames.map((d,i)=>({d:d.slice(0,3),done:state.completedDays.includes(dateKey(weekDate(w,i)))})),s=solved(),csn=state.coreDone.length;
+return '<div class="page">'+section("PERFORMANCE","Progress analytics","Track consistency and coverage rather than just chasing problem counts.")+
+'<div class="stats">'+stat("DSA completion",percent(s,83)+"%",s+" of 83 problems","◎","cyan")+stat("Days checked off",state.completedDays.length,"Daily plan completions","▦","green")+stat("Current streak",streak()+" days","Consecutive completed days","🔥","orange")+stat("Core CS progress",percent(csn,26)+"%",csn+" of 26 topics","▤","purple")+'</div>'+
+'<div class="cols"><section class="panel"><div class="panel-head"><div><div class="eyebrow">CONSISTENCY</div><h3>Weekly activity</h3></div><span class="muted">Week '+w+'</span></div><div class="chart">'+week.map(x=>'<div class="chart-col"><div class="chart-track"><span style="height:'+(x.done?"100%":"10%")+'%"></span></div><small>'+x.d+'</small></div>').join("")+'</div><p class="muted">Tap days on the Overview to track activity. Consistency is more valuable than one long study day.</p></section>'+
+'<section class="panel"><div class="panel-head"><div><div class="eyebrow">QUESTION MIX</div><h3>Difficulty distribution</h3></div></div>'+["Easy","Medium","Hard"].map(level=>'<div class="difficulty-row"><span>'+level+'</span>'+bar(percent(problems.filter(p=>p.difficulty===level).length,83),level==="Easy"?"green":level==="Medium"?"blue":"orange")+'<b>'+problems.filter(p=>p.difficulty===level).length+'</b></div>').join("")+'<div class="week-note">Beginner-first by design: start with Easy problems and unlock Medium difficulty when the pattern feels familiar.</div></section></div></div>';
+}
+function renderSettings(){
+return '<div class="page">'+section("PREFERENCES + BACKUP","Settings","Your progress saves automatically in this browser. Connect a private GitHub repository to sync between devices.")+
+'<div class="settings-grid"><section class="panel"><div class="panel-head"><div><div class="eyebrow">GITHUB SYNC</div><h3>Connect a private repo</h3></div><span style="font-size:22px">⌘</span></div>'+
+'<div class="security">🔒<div><strong>Your token stays in memory only</strong><p>It is never written to localStorage or committed to this public portfolio repository. Re-enter it after refreshing the page.</p></div></div>'+
+'<label class="field">GitHub owner<input id="ghOwner" value="'+safe(owner)+'" placeholder="your-github-username"></label>'+
+'<label class="field">Private repository name<input id="ghRepo" value="'+safe(repo)+'" placeholder="dsa-prep-progress"></label>'+
+'<label class="field">Fine-grained personal access token<input id="ghToken" type="password" autocomplete="off" value="" placeholder="github_pat_••••••••••••••••"></label>'+
+'<div class="token-help"><a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noreferrer">Create a fine-grained token ↗</a><small>Repository access: select only your private progress repo · Contents: Read and write.</small></div>'+
+'<div class="settings-actions"><button class="btn btn-primary" id="pushBtn">⌘ Sync to GitHub</button><button class="btn btn-secondary" id="pullBtn">↓ Pull latest</button></div>'+
+'<div class="sync-status"><i class="'+(syncStatus.startsWith("Synced")||syncStatus.startsWith("Pulled")?"ok":"")+'"></i><div><strong>'+safe(syncStatus)+'</strong>'+(lastSync?"<small>Last sync: "+safe(lastSync)+"</small>":"")+'</div></div></section>'+
+'<section class="panel"><div class="panel-head"><div><div class="eyebrow">LOCAL DATA</div><h3>Backup and restore</h3></div><span>◈</span></div><p class="muted">Your browser keeps a local copy as you work. Export a JSON backup for extra safety, or import a backup to restore your progress.</p>'+
+'<button class="setting-action" id="exportBtn"><span>↓ &nbsp; <b>Export progress backup</b><small>Download a JSON file</small></span>›</button>'+
+'<label class="setting-action"><span>↑ &nbsp; <b>Import progress backup</b><small>Restore from a JSON file</small></span>›<input type="file" id="importFile" accept=".json,application/json" hidden></label>'+
+'<p style="font-size:9px;color:#83dabe;margin-top:15px">✓ Local autosave is active on this device.</p></section></div>'+
+'<section class="panel howto"><div class="eyebrow">ONE-TIME SETUP</div><h3>How GitHub sync works</h3><ol><li>Create a new <strong>private</strong> repository named <code>dsa-prep-progress</code> (or enter your own name above).</li><li>Create a fine-grained personal access token. Give it access only to that repository, with <strong>Contents: Read and write</strong>.</li><li>Enter your owner, repository and token above, then click <strong>Sync to GitHub</strong>. The app creates <code>prep-os/progress.json</code> in your private repo.</li><li>On another device, open this tracker, re-enter the token and click <strong>Pull latest</strong>.</li></ol><p>Do not paste your token into chat, a public repository, or a README. If it is ever exposed, revoke it in GitHub settings.</p></section></div>';
+}
+function render(){
+let view=$("#view"),tabs={overview:renderOverview,daily:renderDaily,dsa:renderDsa,core:renderCore,revision:renderRevision,analytics:renderAnalytics,settings:renderSettings};
+view.innerHTML=tabs[activeTab]();
+$("#topDate").textContent=fmt(today());
+$("#goalBar").style.width=percent(solved(),83)+"%";$("#goalText").textContent=solved()+" / 83 DSA problems";
+let n=dueReviews().length;$("#revisionBadge").hidden=!n;$("#revisionBadge").textContent=n;
+}
+function base64Encode(str){let bytes=new TextEncoder().encode(str),bin="";for(let i=0;i<bytes.length;i+=32768)bin+=String.fromCharCode.apply(null,bytes.subarray(i,i+32768));return btoa(bin);}
+function base64Decode(str){let bin=atob(str.replace(/\n/g,"")),arr=Uint8Array.from(bin,c=>c.charCodeAt(0));return new TextDecoder().decode(arr);}
+async function syncGithub(mode){
+owner=$("#ghOwner")?$("#ghOwner").value.trim():owner;repo=$("#ghRepo")?$("#ghRepo").value.trim():repo;token=$("#ghToken")?$("#ghToken").value.trim():token;
+if(!owner||!repo||!token){syncStatus="Enter GitHub owner, private repository and token first.";render();return;}
+syncStatus=mode==="push"?"Saving to private GitHub repo…":"Loading latest GitHub progress…";renderSettingsStatus();
+const path="prep-os/progress.json",url="https://api.github.com/repos/"+owner+"/"+repo+"/contents/"+path,headers={"Accept":"application/vnd.github+json","Authorization":"Bearer "+token,"X-GitHub-Api-Version":"2022-11-28"};
+try{
+if(mode==="pull"){
+let response=await fetch(url,{headers:headers});if(!response.ok)throw new Error(response.status===404?"Progress file not found. Push once to create it.":"GitHub read failed ("+response.status+"). Check repository and token permissions.");
+let data=await response.json();state=Object.assign({completedDays:[],problems:{},coreDone:[],revisionDone:[],studyMinutes:{},journal:{}},JSON.parse(base64Decode(data.content)));saveState();lastSync=new Date().toLocaleString();syncStatus="Pulled the latest progress from GitHub.";
+}else{
+let lookup=await fetch(url,{headers:headers}),sha;
+if(lookup.ok)sha=(await lookup.json()).sha;else if(lookup.status!==404)throw new Error("GitHub lookup failed ("+lookup.status+"). Check repository and token permissions.");
+let payload={message:"chore: sync Prep OS progress",content:base64Encode(JSON.stringify(state,null,2))};if(sha)payload.sha=sha;
+let response=await fetch(url,{method:"PUT",headers:Object.assign({},headers,{"Content-Type":"application/json"}),body:JSON.stringify(payload)});
+if(!response.ok){let err=await response.json().catch(()=>({}));throw new Error(err.message||"GitHub write failed ("+response.status+").");}
+lastSync=new Date().toLocaleString();syncStatus="Synced successfully. A commit was created in your private repo.";
+}
+}catch(e){syncStatus=e.message||"GitHub sync failed.";}
+render();
+}
+function renderSettingsStatus(){let target=$("#view");if(target&&activeTab==="settings"){let status=target.querySelector(".sync-status strong");if(status)status.textContent=syncStatus;}}
+function exportData(){let blob=new Blob([JSON.stringify(state,null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="prep-os-progress.json";a.click();URL.revokeObjectURL(url);notify("Progress backup downloaded");}
+function importData(file){if(!file)return;file.text().then(t=>{try{state=Object.assign({completedDays:[],problems:{},coreDone:[],revisionDone:[],studyMinutes:{},journal:{}},JSON.parse(t));saveState();render();notify("Progress backup imported");}catch(e){notify("Invalid progress backup file");}});}
+$("#nav").addEventListener("click",e=>{let b=e.target.closest("button[data-tab]");if(b)setTab(b.dataset.tab);});
+document.addEventListener("click",e=>{
+let nav=e.target.closest("[data-nav]");if(nav){setTab(nav.dataset.nav);return;}
+let day=e.target.closest("[data-day]");if(day){let k=day.dataset.day;state.completedDays=state.completedDays.includes(k)?state.completedDays.filter(x=>x!==k):state.completedDays.concat(k);saveState();render();return;}
+let coreBtn=e.target.closest("[data-core]");if(coreBtn){toggleCore(Number(coreBtn.dataset.core));return;}
+let rev=e.target.closest("[data-review]");if(rev){completeReview(rev.dataset.review);return;}
+let conf=e.target.closest("[data-confidence]");if(conf){let id=Number(conf.dataset.confidence),old=state.problems[id]||{status:"Not Started",confidence:0};updateProblem(id,{confidence:Number(conf.dataset.value)});return;}
+let log=e.target.closest("[data-log]");if(log){let k=dateKey(today());state.studyMinutes[k]=(state.studyMinutes[k]||0)+Number(log.dataset.log);saveState();notify("60 study minutes logged");render();}
+});
+document.addEventListener("change",e=>{
+if(e.target.id==="weekSelect"){selectedWeek=Number(e.target.value);render();return;}
+if(e.target.id==="filterSelect"){filter=e.target.value;render();return;}
+if(e.target.matches("[data-status]")){updateProblem(Number(e.target.dataset.status),{status:e.target.value});return;}
+if(e.target.id==="importFile")importData(e.target.files[0]);
+});
+document.addEventListener("input",e=>{if(e.target.id==="problemSearch"){search=e.target.value;let pos=e.target.selectionStart;render();let input=$("#problemSearch");input.focus();input.setSelectionRange(pos,pos);}});
+document.addEventListener("click",e=>{
+if(e.target.id==="exportBtn")exportData();
+if(e.target.id==="pushBtn")syncGithub("push");
+if(e.target.id==="pullBtn")syncGithub("pull");
+});
+$("#openNav").addEventListener("click",()=>{$("#sidebar").classList.add("open");$("#scrim").hidden=false;});
+$("#closeNav").addEventListener("click",()=>{$("#sidebar").classList.remove("open");$("#scrim").hidden=true;});
+$("#scrim").addEventListener("click",()=>{$("#sidebar").classList.remove("open");$("#scrim").hidden=true;});
+readState();selectedWeek=weekOf(today());render();
+})();
+</script>
+</body>
+</html>
