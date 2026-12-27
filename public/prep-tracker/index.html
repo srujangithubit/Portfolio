@@ -317,7 +317,7 @@ let n=dueReviews().length;$("#revisionBadge").hidden=!n;$("#revisionBadge").text
 function base64Encode(str){let bytes=new TextEncoder().encode(str),bin="";for(let i=0;i<bytes.length;i+=32768)bin+=String.fromCharCode.apply(null,bytes.subarray(i,i+32768));return btoa(bin);}
 function base64Decode(str){let bin=atob(str.replace(/\n/g,"")),arr=Uint8Array.from(bin,c=>c.charCodeAt(0));return new TextDecoder().decode(arr);}
 async function syncGithub(mode){
-owner=$("#ghOwner")?$("#ghOwner").value.trim():owner;repo=$("#ghRepo")?$("#ghRepo").value.trim():repo;token=$("#ghToken")?$("#ghToken").value.trim():token;
+owner=$("#ghOwner")?$("#ghOwner").value.trim():owner;repo=$("#ghRepo")?$("#ghRepo").value.trim():repo;token=($("#ghToken")&&$("#ghToken").value.trim())||token;
 if(!owner||!repo||!token){syncStatus="Enter GitHub owner, private repository and token first.";render();return;}
 syncStatus=mode==="push"?"Saving to private GitHub repo…":"Loading latest GitHub progress…";renderSettingsStatus();
 const path="prep-os/progress.json",url="https://api.github.com/repos/"+owner+"/"+repo+"/contents/"+path,headers={"Accept":"application/vnd.github+json","Authorization":"Bearer "+token,"X-GitHub-Api-Version":"2022-11-28"};
